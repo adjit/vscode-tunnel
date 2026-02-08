@@ -6,7 +6,7 @@ Run VS Code tunnels on your Android device using [Termux](https://termux.dev). C
 
 - An Android device (ARM64 recommended; ARMv7 and x86_64 also supported)
 - [Termux](https://f-droid.org/en/packages/com.termux/) installed from **F-Droid** (the Google Play version is outdated and unsupported)
-- A GitHub account (used for tunnel authentication)
+- A Microsoft account (used for tunnel authentication)
 
 > **Important:** Install Termux from [F-Droid](https://f-droid.org/en/packages/com.termux/), not Google Play. The Play Store version is deprecated and will not work correctly.
 
@@ -47,11 +47,11 @@ vscode-tunnel connect my-android
 
 ## Authentication
 
-The first time you run `vscode-tunnel connect`, the VS Code CLI will prompt you to authenticate with GitHub:
+The first time you run `vscode-tunnel connect`, the VS Code CLI will prompt you to authenticate with Microsoft:
 
 1. A URL and a device code will be displayed in the terminal
 2. Open the URL on any device (phone browser works fine)
-3. Log in to GitHub and enter the device code
+3. Log in with your Microsoft account and enter the device code
 4. Return to Termux - the tunnel will start automatically
 
 Your authentication persists across sessions. You only need to do this once.
@@ -104,7 +104,7 @@ Once the tunnel is running, connect from any device:
 1. Go to [https://vscode.dev](https://vscode.dev)
 2. Open the Command Palette (F1 or Ctrl+Shift+P)
 3. Type **"Remote Tunnels: Connect to Tunnel"**
-4. Sign in with the same GitHub account
+4. Sign in with the same Microsoft account
 5. Select your tunnel name (e.g., `my-android`)
 
 ### From VS Code desktop
@@ -112,7 +112,7 @@ Once the tunnel is running, connect from any device:
 1. Install the [Remote - Tunnels](https://marketplace.visualstudio.com/items?itemName=ms-vscode.remote-server) extension
 2. Open the Command Palette (Ctrl+Shift+P)
 3. Type **"Remote Tunnels: Connect to Tunnel"**
-4. Sign in with GitHub and select your tunnel
+4. Sign in with Microsoft and select your tunnel
 
 ## Auto-Start on Boot
 
@@ -253,11 +253,11 @@ Re-authenticate by running:
 vscode-tunnel connect my-phone
 ```
 
-Follow the GitHub device code flow again.
+Follow the Microsoft device code flow again.
 
 ### Tunnel name already in use
 
-Each tunnel name must be unique across your GitHub account. Use a different name:
+Each tunnel name must be unique across your Microsoft account. Use a different name:
 
 ```bash
 vscode-tunnel connect my-other-device
@@ -289,7 +289,7 @@ This package is a thin wrapper around the official [VS Code CLI](https://code.vi
 3. Manages the tunnel lifecycle (start, stop, background daemon)
 4. Integrates with Termux:Boot for auto-start and Termux:Widget for home screen control
 
-The tunnel itself uses Microsoft's [Dev Tunnels](https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/) service, authenticated via your GitHub account. All traffic is encrypted and routed through Microsoft's infrastructure.
+The tunnel itself uses Microsoft's [Dev Tunnels](https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/) service, authenticated via your Microsoft account. All traffic is encrypted and routed through Microsoft's infrastructure.
 
 ## License
 

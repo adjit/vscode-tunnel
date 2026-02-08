@@ -116,10 +116,10 @@ cmd_connect() {
     fi
 
     _info "Starting VS Code tunnel '$tunnel_name'..."
-    _info "You will be prompted to authenticate with GitHub on first run."
+    _info "You will be prompted to authenticate with Microsoft on first run."
     _info "Press Ctrl+C to stop the tunnel."
 
-    "$CLI_BIN" tunnel --name "$tunnel_name" --accept-server-license-terms
+    "$CLI_BIN" tunnel --name "$tunnel_name" --accept-server-license-terms --provider microsoft
 }
 
 cmd_start() {
@@ -141,7 +141,7 @@ cmd_start() {
     mkdir -p "$DATA_DIR"
 
     _info "Starting VS Code tunnel '$tunnel_name' in background..."
-    nohup "$CLI_BIN" tunnel --name "$tunnel_name" --accept-server-license-terms \
+    nohup "$CLI_BIN" tunnel --name "$tunnel_name" --accept-server-license-terms --provider microsoft \
         >> "$LOG_FILE" 2>&1 &
     local pid=$!
     echo "$pid" > "$PID_FILE"
